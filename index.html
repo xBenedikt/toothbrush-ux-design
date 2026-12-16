@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage" id="stage">
+
+  <div class="brush" aria-hidden="true">
+    <svg width="240" height="876" viewBox="0 0 240 876">
+      <defs>
+        <linearGradient id="cylinder" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7d7a75"/>
+          <stop offset=".07" stop-color="#b2afa9"/>
+          <stop offset=".24" stop-color="#e2dfda"/>
+          <stop offset=".36" stop-color="#f7f5f1"/>
+          <stop offset=".55" stop-color="#ebe8e3"/>
+          <stop offset=".78" stop-color="#cdc9c3"/>
+          <stop offset=".9" stop-color="#a9a59f"/>
+          <stop offset=".96" stop-color="#c4c0ba"/>
+          <stop offset="1" stop-color="#7a7671"/>
+        </linearGradient>
+        <linearGradient id="occlusion" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+          <stop offset=".14" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".84" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".38"/>
+        </linearGradient>
+        <radialGradient id="tuft" cx=".4" cy=".36" r=".68">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".55" stop-color="#eef0f1"/>
+          <stop offset="1" stop-color="#b3b8bd"/>
+        </radialGradient>
+        <linearGradient id="floor-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="floor"><rect x="0" y="806" width="240" height="70" fill="url(#floor-fade)"/></mask>
+        <filter id="blur-1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
+        <filter id="blur-3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
+        <filter id="blur-6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="blur-12" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" seed="7"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+        <path id="handle" d="M101,340 C88,356 72,382 71,428 L70,752 C70,784 82,804 106,806 L134,806 C158,804 170,784 170,752 L169,428 C168,382 152,356 139,340 Z"/>
+        <path id="neck" d="M110,150 C110,200 108.5,272 104.5,326 L135.5,326 C131.5,272 130,200 130,150 Z"/>
+        <path id="collar" d="M104,322 L136,322 L137.6,338 L102.4,338 Z"/>
+        <path id="head" d="M120,36 C137,36 143,54 143,82 L143,112 C143,140 134,156 120,156 C106,156 97,140 97,112 L97,82 C97,54 103,36 120,36 Z"/>
+        <g id="tufts">
+          <circle cx="108.6" cy="66.5" r="4.7"/><circle cx="108.6" cy="77" r="4.7"/><circle cx="108.6" cy="87.5" r="4.7"/><circle cx="108.6" cy="98" r="4.7"/><circle cx="108.6" cy="108.5" r="4.7"/><circle cx="108.6" cy="119" r="4.7"/><circle cx="108.6" cy="129.5" r="4.7"/>
+          <circle cx="120" cy="56" r="4.7"/><circle cx="120" cy="66.5" r="4.7"/><circle cx="120" cy="77" r="4.7"/><circle cx="120" cy="87.5" r="4.7"/><circle cx="120" cy="98" r="4.7"/><circle cx="120" cy="108.5" r="4.7"/><circle cx="120" cy="119" r="4.7"/><circle cx="120" cy="129.5" r="4.7"/><circle cx="120" cy="140" r="4.7"/>
+          <circle cx="131.4" cy="66.5" r="4.7"/><circle cx="131.4" cy="77" r="4.7"/><circle cx="131.4" cy="87.5" r="4.7"/><circle cx="131.4" cy="98" r="4.7"/><circle cx="131.4" cy="108.5" r="4.7"/><circle cx="131.4" cy="119" r="4.7"/><circle cx="131.4" cy="129.5" r="4.7"/>
+        </g>
+        <clipPath id="clip-handle"><use href="#handle"/></clipPath>
+        <clipPath id="clip-neck"><use href="#neck"/></clipPath>
+        <clipPath id="clip-head"><use href="#head"/></clipPath>
+      </defs>
+      <g mask="url(#floor)"><use href="#body" transform="matrix(1 0 0 -1 0 1612)" opacity=".14" filter="url(#blur-1)"/></g>
+      <ellipse cx="124" cy="808" rx="118" ry="15" fill="#000" opacity=".38" filter="url(#blur-12)"/>
+      <ellipse cx="120" cy="806" rx="64" ry="5.5" fill="#000" opacity=".65" filter="url(#blur-3)"/>
+      <g id="body">
+        <use href="#handle" fill="url(#cylinder)"/>
+        <use href="#handle" fill="url(#occlusion)"/>
+        <g clip-path="url(#clip-handle)">
+          <ellipse cx="112" cy="372" rx="17" ry="24" fill="#fff" opacity=".32" filter="url(#blur-6)"/>
+          <rect x="100" y="432" width="7" height="330" rx="3.5" fill="#fff" opacity=".5" filter="url(#blur-3)"/>
+          <rect x="158" y="420" width="4" height="350" rx="2" fill="#fff" opacity=".14" filter="url(#blur-3)"/>
+        </g>
+        <circle cx="120" cy="471" r="39.8" fill="#000" opacity=".3" filter="url(#blur-1)"/>
+        <circle cx="120" cy="471.6" r="38.9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+        <use href="#collar" fill="url(#cylinder)"/>
+        <rect x="101.5" y="337.4" width="37" height="2.8" rx="1.4" fill="#000" opacity=".5"/>
+        <use href="#neck" fill="url(#cylinder)"/>
+        <g clip-path="url(#clip-neck)"><rect x="113.2" y="160" width="3.6" height="160" rx="1.8" fill="#fff" opacity=".5" filter="url(#blur-1)"/></g>
+        <use href="#head" fill="url(#cylinder)"/>
+        <g clip-path="url(#clip-head)"><rect x="99.5" y="60" width="3" height="76" rx="1.5" fill="#fff" opacity=".45" filter="url(#blur-1)"/></g>
+        <path d="M120,42 C134,42 139,57 139,82 L139,112 C139,136 131,150 120,150 C109,150 101,136 101,112 L101,82 C101,57 106,42 120,42 Z" fill="#000" opacity=".06"/>
+        <g fill="#000" opacity=".36" filter="url(#blur-1)" transform="translate(.6 1.3)"><use href="#tufts"/></g>
+        <use href="#tufts" fill="url(#tuft)"/>
+        <g opacity=".09" style="mix-blend-mode: multiply" filter="url(#grain)"><use href="#handle"/><use href="#neck"/><use href="#head"/></g>
+      </g>
+    </svg>
+    <div class="bezel bezel-small" data-press>
+      <div class="glass glass-small">
+        <canvas class="screen screen-small" id="screen-small"></canvas>
+        <div class="vignette"></div>
+        <div class="reflection reflection-small"></div>
+        <div class="spark spark-small"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="macro">
+    <div class="handle" aria-hidden="true">
+      <div class="handle-shine"></div>
+      <div class="handle-rim"></div>
+      <svg class="handle-grain" width="548" height="740">
+        <filter id="handle-noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter>
+        <rect width="548" height="740" filter="url(#handle-noise)"/>
+      </svg>
+      <div class="handle-shade"></div>
+    </div>
+    <div class="groove" aria-hidden="true"></div>
+    <button class="bezel bezel-large" id="power" data-press aria-label="Power-Taste: kurz drücken für Ein und Aus, zwei Sekunden halten zum Koppeln">
+      <span class="glass glass-large">
+        <canvas class="screen screen-glow" id="screen-glow"></canvas>
+        <canvas class="screen" id="screen-large"></canvas>
+        <span class="vignette"></span>
+        <span class="reflection reflection-large"></span>
+        <span class="reflection reflection-rim"></span>
+        <span class="spark spark-large"></span>
+      </span>
+    </button>
+    <div class="focus focus-top" aria-hidden="true"></div>
+    <div class="focus focus-bottom" aria-hidden="true"></div>
+  </section>
+
+  <section class="controls">
+    <div class="status">
+      <h2 id="state-title">Aus</h2>
+      <span class="state-time" id="state-time"></span>
+      <button class="pill pill-sound" id="sound" aria-label="Ton ein oder aus"><span class="led"></span>Ton</button>
+      <button class="pill pill-loop" id="loop" aria-label="Ablauf in Schleife abspielen oder pausieren"><span class="led"></span>Loop</button>
+    </div>
+    <div class="actions">
+      <button class="pill" data-action="on"><span class="led"></span>Einschalten</button>
+      <button class="pill" data-action="pair"><span class="led"></span>Koppeln</button>
+      <button class="pill" data-action="paired"><span class="led"></span>Gekoppelt</button>
+      <button class="pill" data-action="off"><span class="led"></span>Ausschalten</button>
+    </div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
