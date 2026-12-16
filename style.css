@@ -6,17 +6,21 @@ html,
 body {
   height: 100%;
   margin: 0;
+  overflow: hidden;
 }
 
 body {
   overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   background: linear-gradient(180deg, #1c1b19 0%, #121110 100%);
   color: #f4f1eb;
   font-family: Geist, Inter, system-ui, sans-serif;
 }
 
 .stage {
-  position: absolute;
+  position: fixed;
   left: 50%;
   top: 50%;
   width: 1440px;
@@ -300,6 +304,7 @@ body {
 }
 
 .pill {
+  touch-action: manipulation;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -377,4 +382,77 @@ body {
 .video .macro {
   left: 560px;
   top: 140px;
+}
+
+.portrait .stage {
+  width: 720px;
+  height: 1210px;
+  background: radial-gradient(700px 760px at 360px 400px, rgba(255, 246, 232, .08), rgba(255, 246, 232, 0) 70%);
+}
+
+.portrait .macro {
+  left: 40px;
+  top: 40px;
+  transform: scale(1.0667);
+  transform-origin: 0 0;
+}
+
+.portrait .brush {
+  left: 6px;
+  top: 726px;
+  transform: scale(.55);
+  transform-origin: 0 0;
+}
+
+.portrait .controls {
+  left: 184px;
+  top: 748px;
+  width: 496px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.portrait .status,
+.portrait .actions {
+  display: contents;
+}
+
+.portrait .status h2 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  font-size: 46px;
+}
+
+.portrait .state-time {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-height: 30px;
+  margin-top: -10px;
+  font-size: 24px;
+}
+
+.portrait .pill {
+  justify-content: flex-start;
+  height: 84px;
+  padding: 0 24px;
+  gap: 18px;
+  border-radius: 42px;
+  font-size: 26px;
+}
+
+.portrait .led {
+  width: 14px;
+  height: 14px;
+}
+
+.portrait .pill-sound {
+  grid-column: 1;
+  grid-row: 5;
+  margin-left: 0;
+}
+
+.portrait .pill-loop {
+  grid-column: 2;
+  grid-row: 5;
 }

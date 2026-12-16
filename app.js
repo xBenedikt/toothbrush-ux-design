@@ -115,6 +115,7 @@ class Sound {
     this.muted = false;
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
     this.ctx = new AudioContext({ latencyHint: 'interactive' });
     this.output = this.ctx.createGain();
     this.output.gain.value = 0.9;
@@ -225,7 +226,10 @@ class Display {
   }
 
   fit() {
-    const scale = Math.min(window.innerWidth / 1440, window.innerHeight / 900);
+    const portrait = !this.video && window.innerWidth < window.innerHeight && window.innerWidth < 900;
+    document.documentElement.classList.toggle('portrait', portrait);
+    const [width, height] = portrait ? [720, 1210] : [1440, 900];
+    const scale = Math.min(window.innerWidth / width, window.innerHeight / height);
     this.scale = scale;
     this.stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
   }
@@ -239,6 +243,8 @@ class Display {
       power.addEventListener('pointerdown', run(() => this.press()));
       power.addEventListener('pointerup', () => this.release());
       power.addEventListener('pointerleave', () => this.release());
+      power.addEventListener('pointercancel', () => this.release());
+      power.addEventListener('contextmenu', (event) => event.preventDefault());
     }
   }
 
