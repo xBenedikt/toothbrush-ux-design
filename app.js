@@ -214,8 +214,8 @@ class Display {
     this.actionButtons = [...document.querySelectorAll('[data-action]')];
     this.pressables = [...document.querySelectorAll('[data-press]')];
     this.sound = video ? { live: false, fadeAll() {} } : new Sound();
-    this.looping = !video;
-    this.sequence = SEQUENCE;
+    this.looping = false;
+    this.sequence = video ? SEQUENCE : [{ mode: 'off' }];
     this.index = 0;
     this.rotation = 0;
     this.scale = 1;
@@ -235,10 +235,11 @@ class Display {
     for (const button of this.actionButtons) button.addEventListener('click', run(() => this.go(button.dataset.action)));
     this.loopButton.addEventListener('click', run(() => this.toggleLoop()));
     this.soundButton.addEventListener('click', () => this.toggleSound());
-    const power = document.getElementById('power');
-    power.addEventListener('pointerdown', run(() => this.press()));
-    power.addEventListener('pointerup', () => this.release());
-    power.addEventListener('pointerleave', () => this.release());
+    for (const power of document.querySelectorAll('[data-power]')) {
+      power.addEventListener('pointerdown', run(() => this.press()));
+      power.addEventListener('pointerup', () => this.release());
+      power.addEventListener('pointerleave', () => this.release());
+    }
   }
 
   now() {
@@ -246,7 +247,7 @@ class Display {
   }
 
   start() {
-    this.enter(SEQUENCE[0], this.video ? 0 : this.now(), true);
+    this.enter(this.sequence[0], this.video ? 0 : this.now(), true);
     if (this.video) return;
     const frame = (ms) => {
       requestAnimationFrame(frame);

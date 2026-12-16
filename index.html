@@ -12,8 +12,8 @@
 <body>
 <main class="stage" id="stage">
 
-  <div class="brush" aria-hidden="true">
-    <svg width="240" height="876" viewBox="0 0 240 876">
+  <div class="brush">
+    <svg width="240" height="876" viewBox="0 0 240 876" aria-hidden="true">
       <defs>
         <linearGradient id="cylinder" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#7d7a75"/>
@@ -89,14 +89,14 @@
         <g opacity=".09" style="mix-blend-mode: multiply" filter="url(#grain)"><use href="#handle"/><use href="#neck"/><use href="#head"/></g>
       </g>
     </svg>
-    <div class="bezel bezel-small" data-press>
-      <div class="glass glass-small">
+    <button class="bezel bezel-small" data-power data-press aria-label="Power-Taste: kurz drücken für Ein und Aus, zwei Sekunden halten zum Koppeln">
+      <span class="glass glass-small">
         <canvas class="screen screen-small" id="screen-small"></canvas>
-        <div class="vignette"></div>
-        <div class="reflection reflection-small"></div>
-        <div class="spark spark-small"></div>
-      </div>
-    </div>
+        <span class="vignette"></span>
+        <span class="reflection reflection-small"></span>
+        <span class="spark spark-small"></span>
+      </span>
+    </button>
   </div>
 
   <section class="macro">
@@ -110,7 +110,7 @@
       <div class="handle-shade"></div>
     </div>
     <div class="groove" aria-hidden="true"></div>
-    <button class="bezel bezel-large" id="power" data-press aria-label="Power-Taste: kurz drücken für Ein und Aus, zwei Sekunden halten zum Koppeln">
+    <button class="bezel bezel-large" data-power data-press aria-label="Power-Taste: kurz drücken für Ein und Aus, zwei Sekunden halten zum Koppeln">
       <span class="glass glass-large">
         <canvas class="screen screen-glow" id="screen-glow"></canvas>
         <canvas class="screen" id="screen-large"></canvas>

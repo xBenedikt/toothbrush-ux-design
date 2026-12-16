@@ -43,7 +43,12 @@ body {
 
 .bezel {
   position: absolute;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
   transition: transform .12s ease;
 }
 
@@ -67,11 +72,6 @@ body {
   top: 90px;
   width: 440px;
   height: 440px;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
   background:
     repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .05) 0deg .35deg, rgba(0, 0, 0, .05) .35deg .7deg),
     conic-gradient(from 210deg, #9fa3a8, #eef0f2 8%, #a7abb0 18%, #6d7176 30%, #c9ccd0 42%, #f4f5f6 50%, #8c9095 62%, #5e6267 74%, #b9bcc0 86%, #9fa3a8);
